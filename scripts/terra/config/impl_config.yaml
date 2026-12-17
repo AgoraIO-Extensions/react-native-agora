@@ -6,6 +6,13 @@ parsers:
       FixEnumConstantParser:
         skipCalEnumValue: true
 
+  # RDT / media control `data` is binary: generate it as Uint8Array.
+  - name: UpdateSimpleTypeParser
+    package: '@agoraio-extensions/terra_shared_configs'
+    args:
+      ignoreDefaultConfig: true
+      configFilePath: ./binary_data_param_type.config.ts
+
   - name: UpdateSimpleTypeParser
     package: '@agoraio-extensions/terra_shared_configs'
     args:
