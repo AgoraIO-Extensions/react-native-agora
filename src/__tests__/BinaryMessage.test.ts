@@ -1,8 +1,10 @@
 import { Buffer } from 'buffer';
 
 import createAgoraRtcEngine, { RdtStreamType } from '../';
-import { handleEvent } from '../internal/IrisApiEngine';
+
 import AgoraRtcNg from '../specs';
+
+import { handleEvent } from '../internal/IrisApiEngine';
 
 jest.mock('react-native/Libraries/TurboModule/TurboModuleRegistry', () => ({
   getEnforcing: () => {},
@@ -24,7 +26,9 @@ jest.mock('../specs', () => ({
 
 // CSD-81104: RDT / media control data is binary. It must not go through the
 // JSON (0x00 truncates it, invalid UTF-8 crashes iris), but through buffers.
-const payload = new Uint8Array([0xa5, 0x00, 0x80, 0xff, 0xc3, 0x28, 0x00, 0x7f]);
+const payload = new Uint8Array([
+  0xa5, 0x00, 0x80, 0xff, 0xc3, 0x28, 0x00, 0x7f,
+]);
 const payloadBase64 = Buffer.from(payload).toString('base64');
 
 const callApi = AgoraRtcNg.callApi as jest.Mock;
