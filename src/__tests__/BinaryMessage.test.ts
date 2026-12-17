@@ -1,8 +1,10 @@
 import { Buffer } from 'buffer';
 
-import createAgoraRtcEngine, { RdtStreamType } from '../';
-import { handleEvent } from '../internal/IrisApiEngine';
+import createAgoraRtcEngine, { IRtcEngineEx, RdtStreamType } from '../';
+
 import AgoraRtcNg from '../specs';
+
+import { handleEvent } from '../internal/IrisApiEngine';
 
 jest.mock('react-native/Libraries/TurboModule/TurboModuleRegistry', () => ({
   getEnforcing: () => {},
@@ -24,10 +26,13 @@ jest.mock('../specs', () => ({
 
 // CSD-81104: RDT / media control data is binary. It must not go through the
 // JSON (0x00 truncates it, invalid UTF-8 crashes iris), but through buffers.
-const payload = new Uint8Array([0xa5, 0x00, 0x80, 0xff, 0xc3, 0x28, 0x00, 0x7f]);
+const payload = new Uint8Array([
+  0xa5, 0x00, 0x80, 0xff, 0xc3, 0x28, 0x00, 0x7f,
+]);
 const payloadBase64 = Buffer.from(payload).toString('base64');
 
 const callApi = AgoraRtcNg.callApi as jest.Mock;
+const createEngineEx = () => createAgoraRtcEngine() as IRtcEngineEx;
 
 beforeEach(() => {
   callApi.mockClear();
@@ -63,7 +68,7 @@ test('sendMediaControlMessage passes data in buffers', () => {
 });
 
 test('sendRdtMessageEx passes data in buffers', () => {
-  const engine = createAgoraRtcEngine();
+  const engine = createEngineEx();
   engine.sendRdtMessageEx(
     123,
     RdtStreamType.RdtStreamData,
@@ -78,13 +83,27 @@ test('sendRdtMessageEx passes data in buffers', () => {
 });
 
 test('sendMediaControlMessageEx passes data in buffers', () => {
-  const engine = createAgoraRtcEngine();
+  const engine = createEngineEx();
   engine.sendMediaControlMessageEx(123, payload, payload.length, {
     channelId: 'ch',
     localUid: 1,
   });
   const { funcName, params, buffers } = lastCall();
   expect(funcName).toBe('RtcEngineEx_sendMediaControlMessageEx_907822a');
+  expect(params.data).toBeUndefined();
+  expect(buffers).toEqual([payloadBase64]);
+});
+
+// RtcEngineEx_* calls used to skip the buffer switch, so sendStreamMessageEx
+// never passed its data either.
+test('sendStreamMessageEx passes data in buffers', () => {
+  const engine = createEngineEx();
+  engine.sendStreamMessageEx(1, payload, payload.length, {
+    channelId: 'ch',
+    localUid: 1,
+  });
+  const { funcName, params, buffers } = lastCall();
+  expect(funcName).toBe('RtcEngineEx_sendStreamMessageEx_0c34857');
   expect(params.data).toBeUndefined();
   expect(buffers).toEqual([payloadBase64]);
 });
