@@ -940,7 +940,7 @@ export class IRtcEngineExImpl extends IRtcEngineImpl implements IRtcEngineEx {
   sendRdtMessageEx(
     uid: number,
     type: RdtStreamType,
-    data: string,
+    data: Uint8Array,
     length: number,
     connection: RtcConnection
   ): number {
@@ -961,7 +961,6 @@ export class IRtcEngineExImpl extends IRtcEngineImpl implements IRtcEngineEx {
         return {
           uid: uid,
           type: type,
-          data: data,
           length: length,
           connection: connection,
         };
@@ -974,7 +973,7 @@ export class IRtcEngineExImpl extends IRtcEngineImpl implements IRtcEngineEx {
   protected getApiTypeFromSendRdtMessageEx(
     uid: number,
     type: RdtStreamType,
-    data: string,
+    data: Uint8Array,
     length: number,
     connection: RtcConnection
   ): string {
@@ -983,7 +982,7 @@ export class IRtcEngineExImpl extends IRtcEngineImpl implements IRtcEngineEx {
 
   sendMediaControlMessageEx(
     uid: number,
-    data: string,
+    data: Uint8Array,
     length: number,
     connection: RtcConnection
   ): number {
@@ -1001,7 +1000,6 @@ export class IRtcEngineExImpl extends IRtcEngineImpl implements IRtcEngineEx {
       toJSON: () => {
         return {
           uid: uid,
-          data: data,
           length: length,
           connection: connection,
         };
@@ -1013,7 +1011,7 @@ export class IRtcEngineExImpl extends IRtcEngineImpl implements IRtcEngineEx {
 
   protected getApiTypeFromSendMediaControlMessageEx(
     uid: number,
-    data: string,
+    data: Uint8Array,
     length: number,
     connection: RtcConnection
   ): string {
