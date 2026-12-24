@@ -1,5 +1,17 @@
 
 
+## [4.6.4-build.2](https://github.com/AgoraIO-Extensions/react-native-agora/compare/v4.6.4-build.1...v4.6.4-build.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ios:** repair SPM archives and upgrade guidance on special/4.6 ([#992](https://github.com/AgoraIO-Extensions/react-native-agora/issues/992)) ([3ea799c](https://github.com/AgoraIO-Extensions/react-native-agora/commit/3ea799c8e0887aac9db12cb09996dca559224fbc))
+
+
+### Features
+
+* **ios:** add SPM and Agora CDN support to special/4.6 ([#991](https://github.com/AgoraIO-Extensions/react-native-agora/issues/991)) ([4847691](https://github.com/AgoraIO-Extensions/react-native-agora/commit/4847691313c70d7ac02193f3a43dbed8387bdfc3))
+
 ## [4.6.4-build.1](https://github.com/AgoraIO-Extensions/react-native-agora/compare/v4.6.4...v4.6.4-build.1) (2026-10-16)
 
 
