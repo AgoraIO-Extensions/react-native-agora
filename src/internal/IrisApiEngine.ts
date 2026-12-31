@@ -233,6 +233,8 @@ export const EVENT_PROCESSORS: EventProcessors = {
       switch (event) {
         case 'onStreamMessage':
         case 'onStreamMessageEx':
+        case 'onRdtMessage':
+        case 'onMediaControlMessage':
           data.data = buffers[0];
           break;
       }

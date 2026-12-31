@@ -583,7 +583,7 @@ export abstract class IRtcEngineEx extends IRtcEngine {
   abstract sendRdtMessageEx(
     uid: number,
     type: RdtStreamType,
-    data: string,
+    data: Uint8Array,
     length: number,
     connection: RtcConnection
   ): number;
@@ -593,7 +593,7 @@ export abstract class IRtcEngineEx extends IRtcEngine {
    */
   abstract sendMediaControlMessageEx(
     uid: number,
-    data: string,
+    data: Uint8Array,
     length: number,
     connection: RtcConnection
   ): number;

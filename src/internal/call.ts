@@ -79,7 +79,10 @@ export function callIrisApi(funcName: string, params: any): any {
       params.toJSON = function () {
         return { ...json, nativeHandle: params.nativeHandle };
       };
-    } else if (funcName.startsWith('RtcEngine_')) {
+    } else if (
+      funcName.startsWith('RtcEngine_') ||
+      funcName.startsWith('RtcEngineEx_')
+    ) {
       switch (funcName) {
         case 'RtcEngine_initialize_0320339':
           AgoraRtcNg.newIrisApiEngine();
@@ -100,6 +103,10 @@ export function callIrisApi(funcName: string, params: any): any {
           break;
         case 'RtcEngine_sendStreamMessage_8715a45':
         case 'RtcEngineEx_sendStreamMessageEx_0c34857':
+        case 'RtcEngine_sendRdtMessage_ea5e5d7':
+        case 'RtcEngineEx_sendRdtMessageEx_3a2998e':
+        case 'RtcEngine_sendMediaControlMessage_77edd82':
+        case 'RtcEngineEx_sendMediaControlMessageEx_907822a':
           // data
           buffers.push(base64.fromByteArray(params.data ?? Buffer.from('')));
           break;

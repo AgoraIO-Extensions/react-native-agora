@@ -2058,7 +2058,7 @@ export interface IRtcEngineEventHandler {
     connection: RtcConnection,
     userId: number,
     type: RdtStreamType,
-    data: string,
+    data: Uint8Array,
     length: number
   ): void;
 
@@ -2077,7 +2077,7 @@ export interface IRtcEngineEventHandler {
   onMediaControlMessage?(
     connection: RtcConnection,
     userId: number,
-    data: string,
+    data: Uint8Array,
     length: number
   ): void;
 
@@ -6765,7 +6765,7 @@ export abstract class IRtcEngine {
   abstract sendRdtMessage(
     uid: number,
     type: RdtStreamType,
-    data: string,
+    data: Uint8Array,
     length: number
   ): number;
 
@@ -6774,7 +6774,7 @@ export abstract class IRtcEngine {
    */
   abstract sendMediaControlMessage(
     uid: number,
-    data: string,
+    data: Uint8Array,
     length: number
   ): number;
 
